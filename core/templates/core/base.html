@@ -6,25 +6,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}My Personal Portfolio{% endblock %}</title>
-    <link rel="stylesheet" href="{% static 'core/styles.css' %}">
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body>
-    <nav>
-        <ul class="bg-teal-400">
-            <li><a href="{% url 'home' %}">Home</a></li>
-            <li><a href="{% url 'about' %}">About</a></li>
-        </ul>
+<body class="bg-gray-100 text-gray-800">
+    <nav class="bg-teal-500 text-white py-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <ul class="flex space-x-4">
+                <li><a href="{% url 'home' %}" class="hover:underline">Home</a></li>
+                <li><a href="{% url 'about' %}" class="hover:underline">About</a></li>
+            </ul>
+        </div>
     </nav>
-    <main class="mt-5 {% if page == 'home' %}bg-gray-500{% elif page == 'about' %}bg-gray-200{% endif %}">
+    <main class="container mx-auto py-8">
         {% block content %}
         {% endblock %}
     </main>
-    <footer>
-        <p>&copy; 2026 My Personal Portfolio. All rights reserved.</p>
+    <footer class="bg-gray-800 text-white py-4">
+        <div class="container mx-auto text-center">
+            <p>&copy; 2026 My Personal Portfolio. All rights reserved.</p>
+        </div>
     </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </body>
 
 </html>
